@@ -1,0 +1,32 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.idea/
+.DS_Store
+
+data/
+dataset/CEERS-REAL DATA/
+dataset/ILLUSTRISTNG- SIMULATED DATA/
+dataset/pipeline/1-Mosaics/
+dataset/pipeline/2-Point_Spread_Function/temp/
+checkpoints/
+models/
+runs/
+logs/
+outputs/
+wandb/
+
+*.fits
+*.fits.gz
+*.npy
+*.npz
+*.zip
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.pkl
+*.joblib
+*.hdf5

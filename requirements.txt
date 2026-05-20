@@ -1,0 +1,17 @@
+numpy
+astropy
+scipy
+matplotlib
+pandas
+requests
+h5py
+stpsf
+scikit-learn
+imbalanced-learn
+joblib
+photutils
+statmorph
+keras
+opencv-python
+fastapi
+tree

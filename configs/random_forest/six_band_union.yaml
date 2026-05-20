@@ -1,0 +1,14 @@
+variant: six_band_union
+join: outer
+imputation: median
+add_missingness_features: false
+bands:
+  - F115W
+  - F150W
+  - F200W
+  - F277W
+  - F356W
+  - F444W
+random_state: 42
+n_trials: 200
+

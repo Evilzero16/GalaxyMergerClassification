@@ -1,0 +1,11 @@
+model,zbin,n_full,best_operation_point,f1,precision,recall,roc_auc,pr_auc
+strict_six_band,z3p0_3p5,767,default_0p5,0.4744,0.3750,0.6456,0.5821,0.3635
+strict_six_band,z3p5_4p0,889,default_0p5,0.5627,0.4654,0.7115,0.6487,0.4582
+strict_six_band,z4p0_5p0,1125,f1_opt,0.6262,0.4583,0.9880,0.6383,0.5630
+union_six_band,z3p0_3p5,2539,f1_opt,0.5000,0.3333,1.0000,0.5488,0.3622
+union_six_band,z3p5_4p0,2625,f1_opt,0.5403,0.3723,0.9842,0.6040,0.4574
+union_six_band,z4p0_5p0,3356,f3_constrained,0.6725,0.5130,0.9762,0.5833,0.5542
+union_six_band_missing,z3p0_3p5,2539,f3_constrained,0.4987,0.3321,1.0000,0.5549,0.3688
+union_six_band_missing,z3p5_4p0,2625,f1_opt,0.5390,0.3748,0.9590,0.5990,0.4513
+union_six_band_missing,z4p0_5p0,3356,f3_constrained,0.6688,0.5127,0.9616,0.5789,0.5502
+

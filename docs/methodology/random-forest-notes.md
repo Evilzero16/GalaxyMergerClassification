@@ -20,7 +20,16 @@ Recommended reporting:
 - `f3_constrained`: recall-heavy threshold with a precision floor when available.
 - PR-AUC: threshold-independent summary of precision-recall behavior.
 
+The professor-facing analysis should use saved RF probabilities and sweep thresholds rather than only reporting the labels emitted at one threshold. Thresholds should be selected on CV and then evaluated once on test.
+
 ## Current Direction
 
-The next random forest step is a full precision-recall operating point analysis and probability ensembling across single-band models.
+The current random forest branch includes a standalone precision-recall analysis workflow:
 
+```bash
+PYTHONPATH=src python -m galaxy_merger.random_forest.precision_recall_analysis
+```
+
+This produces threshold sweeps, operating-point tables, recommended operating points, and PR-curve plots under `results/random_forest/precision_recall_analysis/`.
+
+The next model-development step is to compare tabular model families using the same split and precision-recall operating-point logic.

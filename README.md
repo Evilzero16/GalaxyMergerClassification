@@ -6,7 +6,7 @@ This repository tracks experiments for classifying galaxy mergers in simulated J
 - random forest classifiers using statmorph-style morphology features;
 - DeepMerge/CNN experiments for image-based merger classification.
 
-The public branch structure is intentionally split by workflow:
+The public branch structure is split by workflow:
 
 - `main`: project overview, shared documentation, environment notes.
 - `c/preprocessing-pipeline`: preprocessing and morphology table construction.

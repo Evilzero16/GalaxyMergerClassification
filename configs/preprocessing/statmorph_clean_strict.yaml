@@ -1,0 +1,5 @@
+quality_mode: clean_strict
+signal_to_noise_per_pixel_min: 3.0
+require_valid_m20: true
+require_valid_core_metrics: true
+exclude_large_generated_artifacts_from_git: true

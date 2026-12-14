@@ -20,4 +20,3 @@ Rose et al. use random forests trained on morphology measurements from simulated
 ## Current Interpretation
 
 Six-band stacking is useful, but the strict all-band intersection reduces the sample size. Union stacking recovers sample size but introduces substantial missingness. Model selection should therefore be redshift-bin-specific until broader validation is complete.
-

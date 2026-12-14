@@ -15,4 +15,3 @@ The preprocessing branch should document and maintain the image-to-morphology pi
 ## Public Repository Rule
 
 Commit source code, configs, documentation, and small summary CSVs. Do not commit raw FITS files, large cutout directories, trained models, or full generated prediction artifacts.
-

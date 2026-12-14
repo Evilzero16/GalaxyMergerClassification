@@ -1,2 +1,1 @@
 """Galaxy merger classification utilities."""
-

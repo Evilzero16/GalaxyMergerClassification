@@ -69,6 +69,13 @@ def run_preprocessing(args: argparse.Namespace, run) -> None:
     filenames.append("simNIRCam.csv")
     files = {inputs / name: args.work_dir / MOSAICS / name for name in filenames}
     segmentation = args.work_dir / PIPELINE / "4-Segmentation-hotcold"
+    executable = None
+    if args.source_extractor:
+        found = shutil.which(args.source_extractor)
+        if found:
+            executable = str(Path(found).resolve())
+        elif not args.plan:
+            raise ValueError(f"Source Extractor executable not found: {args.source_extractor}")
     if not args.source_extractor:
         for mode in ("cold", "hot"):
             name = f"F277W_{mode}_seg.fits"
@@ -87,9 +94,6 @@ def run_preprocessing(args: argparse.Namespace, run) -> None:
                 target.symlink_to(source)
 
     if args.source_extractor:
-        executable = shutil.which(args.source_extractor)
-        if not args.plan and executable is None:
-            raise ValueError(f"Source Extractor executable not found: {args.source_extractor}")
         for mode in ("cold", "hot"):
             output = segmentation / mode
             if not args.plan:

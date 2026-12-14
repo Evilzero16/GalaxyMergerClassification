@@ -15,4 +15,3 @@ random_state: 42
 n_trials: 200
 selection_objective: f3
 precision_floor: 0.50
-

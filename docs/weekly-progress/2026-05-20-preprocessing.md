@@ -22,4 +22,3 @@ The public repository should commit scripts, configuration, and small QC summari
 - Move curated preprocessing scripts into `src/galaxy_merger/preprocessing/`.
 - Add a preprocessing methodology note.
 - Add small QC summary tables where useful.
-

@@ -454,7 +454,6 @@ def main():
 
     for band in bands:
         run_one_band(band)
-    os.system('say "Code completed proceed with morphology for morphology_qc and qc_cehck.py files next"')
 
 
 if __name__ == "__main__":

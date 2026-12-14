@@ -138,7 +138,6 @@ def main():
 
     pd.DataFrame(rows).to_csv(OUT_CSV, index=False)
     print("Wrote:", OUT_CSV)
-    os.system('say "Statmorph Completed"')
 
 if __name__ == "__main__":
     main()

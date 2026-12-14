@@ -1,46 +1,56 @@
 # Galaxy Merger Classification
 
-This repository tracks experiments for classifying galaxy mergers in simulated JWST/CEERS-like data. The project currently focuses on:
+Train galaxy merger classifiers from simulated JWST/CEERS-like mosaics. The workflow builds morphology tables and six-band cutouts, then trains morphology random forests, an image CNN, and hybrid classifiers.
 
-- preprocessing simulated image products into morphology tables;
-- random forest classifiers using statmorph-style morphology features;
-- DeepMerge/CNN experiments for image-based merger classification.
+## Setup
 
-The public branch structure is intentionally split by workflow:
-
-- `main`: project overview, shared documentation, environment notes.
-- `c/preprocessing-pipeline`: preprocessing and morphology table construction.
-- `c/random-forest`: random forest experiments and lightweight benchmark summaries.
-- `c/deepmerge-cnn`: reserved for DeepMerge/CNN work.
-
-Large raw data, FITS files, trained models, full prediction tables, and generated image artifacts are not committed. They should be stored externally and referenced from documentation when needed.
-
-## Repository Layout
-
-```text
-docs/
-  methodology/        Method notes and comparisons.
-  weekly-progress/   Weekly research progress logs.
-src/
-  galaxy_merger/     Reproducible project code.
-configs/             Lightweight run configuration files.
-results/             Small summary tables only.
-```
-
-## Current Focus
-
-The current active work is the random forest morphology model:
-
-- single-band random forests;
-- strict six-band stacked random forest;
-- union six-band stacked random forest;
-- union six-band stack with missingness indicators;
-- precision-recall operating point analysis for imbalanced merger classification.
-
-Run the full random-forest precision-recall analysis after RF prediction files exist:
+Use Python 3.12. Install dependencies from the repository root.
 
 ```bash
-PYTHONPATH=src python -m galaxy_merger.random_forest.precision_recall_analysis
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
 ```
 
-The analysis writes threshold sweeps, CV-selected operating points evaluated on test, recommended operating points, and PR plots under `results/random_forest/precision_recall_analysis/`.
+Place the simulation inputs in one directory. The filenames are case-sensitive.
+
+| File | Contents |
+| --- | --- |
+| `F115W_CEERS_Science.fits`, `F150W_CEERS_Science.fits`, `F200W_CEERS_Science.fits`, `F277W_CEERS_Science.fits`, `F356W_CEERS_Science.fits`, `F444W_CEERS_Science.fits` | Six simulated science mosaics with FITS WCS headers |
+| `simNIRCam.csv` | Matched simulation catalog with galaxy IDs, sky coordinates, redshift, mass, SFR, and major, minor, and all-merger timing columns |
+| `F277W_cold_seg.fits`, `F277W_hot_seg.fits` | Archived F277W Source Extractor segmentation maps aligned to the F277W science mosaic |
+
+The exact simulation input bundle is required for thesis-scale reproduction. Request it from the repository maintainer. Use the archived segmentation maps for the closest match to the original run. To regenerate them with the checked-in hot/cold configurations, install Source Extractor and pass `--source-extractor source-extractor` (or its local executable name) to either preprocessing entry point. The cutout stage applies the F277W target mask across the six bands.
+
+## Run the workflows
+
+```bash
+# Run all stages.
+./scripts/run_pipeline.sh --inputs /path/to/simulation-inputs --work-dir runs/reviewer
+
+# Build cutouts and morphology tables.
+./scripts/run_preprocessing.sh --inputs /path/to/simulation-inputs --work-dir runs/reviewer
+
+# Train a selected model family from an existing preprocessing run.
+./scripts/run_models.sh --work-dir runs/reviewer --models rf
+./scripts/run_models.sh --work-dir runs/reviewer --models cnn --device cpu
+./scripts/run_models.sh --work-dir runs/reviewer --models hybrid --device cpu
+```
+
+Use a fresh work directory when changing input data. Run `./scripts/run_pipeline.sh --help` for options. Use `--plan` to print the commands without opening inputs. Set `PYTHON` if the selected Python executable is outside your active environment.
+
+| Output relative to the work directory | Contents |
+| --- | --- |
+| `dataset/pipeline/5-Statmorph/` | Masked cutouts and measured morphology |
+| `dataset/pipeline/6-morphology_qc/` and `dataset/pipeline/7-training_tables/` | Quality cuts and joined training tables |
+| `results/random_forest/` | F277W, strict six-band, six-band union, and union with missingness indicators by default, plus precision–recall analysis |
+| `results/cnn/` | Standalone CNN checkpoints, predictions, and metrics for each redshift bin |
+| `results/hybrid/` | Shared-split CNN checkpoints and embeddings, plus hybrid MLP and RF output |
+
+To exercise the model code with reduced training budgets, use `--rf-trials 1 --hybrid-trials 1 --epochs 1`. The images and morphology tables still need enough positive and negative galaxies across redshift bins for training and evaluation. RF model selection uses validation data before test evaluation. The hybrid workflow builds or reuses grouped subhalo splits, trains its CNN on those splits, and joins CNN embeddings to morphology by subhalo and snapshot. See the [RF precision–recall methodology](docs/methodology/precision-recall-analysis.md) for threshold selection.
+
+The packaged workflow covers simulated training and evaluation. Observed CEERS transfer and observed-label training are separate thesis experiments. The experimental PSF, noise, and background utilities under `src/galaxy_merger/preprocessing/` can be run separately when preparing input mosaics.
+
+## Repository history
+
+`c/preprocessing-pipeline` and `c/random-forest` track the original workflow branches. `c/deepmerge-cnn` and `c/hybrid-models` mark the corresponding model integration commits.

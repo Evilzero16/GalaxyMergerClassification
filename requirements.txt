@@ -15,3 +15,4 @@ keras
 opencv-python
 fastapi
 tree
+torch

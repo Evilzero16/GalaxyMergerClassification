@@ -1,0 +1,25 @@
+results_root: results/random_forest
+out_dir: results/random_forest/precision_recall_analysis
+threshold_grid:
+  min: 0.0
+  max: 1.0
+  num: 201
+beta_values:
+  - 1.0
+  - 2.0
+  - 3.0
+precision_floors:
+  - 0.50
+  - 0.70
+  - 0.80
+recall_floors:
+  - 0.50
+  - 0.70
+  - 0.80
+recommended_priority:
+  - max_f3
+  - recall_at_precision_0.5
+  - max_f2
+  - max_f1
+  - precision_at_recall_0.7
+  - default_0p5

@@ -37,3 +37,10 @@ The current active work is the random forest morphology model:
 - union six-band stack with missingness indicators;
 - precision-recall operating point analysis for imbalanced merger classification.
 
+Run the full random-forest precision-recall analysis after RF prediction files exist:
+
+```bash
+PYTHONPATH=src python -m galaxy_merger.random_forest.precision_recall_analysis
+```
+
+The analysis writes threshold sweeps, CV-selected operating points evaluated on test, recommended operating points, and PR plots under `results/random_forest/precision_recall_analysis/`.

@@ -51,6 +51,12 @@ To exercise the model code with reduced training budgets, use `--rf-trials 1 --h
 
 The packaged workflow covers simulated training and evaluation. Observed CEERS transfer and observed-label training are separate thesis experiments. The experimental PSF, noise, and background utilities under `src/galaxy_merger/preprocessing/` can be run separately when preparing input mosaics.
 
+## License
+
+The original pipeline source code, scripts, and software documentation are available under the [MIT License](LICENSE).
+
+The thesis manuscript is distributed separately through RIT. Research data, catalogs, model weights, and third-party materials follow their applicable terms. This includes the bundled SExtractor defaults in `configs/preprocessing/source_extractor/`. See the [SExtractor project](https://github.com/astromatic/sextractor) for upstream licensing information.
+
 ## Repository history
 
 `c/preprocessing-pipeline` and `c/random-forest` track the original workflow branches. `c/deepmerge-cnn` and `c/hybrid-models` mark the corresponding model integration commits.
